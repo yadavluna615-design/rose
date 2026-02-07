@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rose Day Jaan</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #ffe6eb, #ff9a9e);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: white;
+      padding: 45px 35px;
+      border-radius: 30px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 340px;
+      animation: zoomIn 0.8s ease;
+    }
+
+    h1 {
+      color: #ff3366;
+      margin-bottom: 12px;
+    }
+
+    .msg {
+      color: #666;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 25px;
+      background: linear-gradient(45deg, #ff3366, #ff6a88);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+    }
+
+    .gallery {
+      position: fixed;
+      inset: 0;
+      background: #ffffff;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .gallery img {
+  width: 320px;
+  height: auto;
+  max-height: 80vh;
+  object-fit: cover;
+  border-radius: 25px;
+}
+
+    
+
+    .gallery img:nth-child(2) { animation-delay: 0.2s; }
+    .gallery img:nth-child(3) { animation-delay: 0.4s; }
+    .gallery img:nth-child(4) { animation-delay: 0.6s; }
+
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      background: #ff3366;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 42px;
+      height: 42px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.7); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes fadePop {
+      from { opacity: 0; transform: scale(0.6); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  
+  <div class="container">
+    <h1>Happy Rose Jaan</h1>
+    <div class="msg">Every rose tells a story of love and care ❤️</div>
+    <button class="btn" onclick="openGallery()">See Roses</button>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <button class="close" onclick="closeGallery()">×</button>
+    <img src="luna9.png" />
+  </div>
+
+  <script>
+    function openGallery() {
+      document.getElementById('gallery').style.display = 'flex';
+    }
+
+    function closeGallery() {
+      document.getElementById('gallery').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>
